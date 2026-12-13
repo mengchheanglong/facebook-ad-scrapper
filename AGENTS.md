@@ -101,7 +101,18 @@ Audit the bundled examples:
 uv run --with-requirements requirements.txt python ads.py audit examples/ads.json --out dist/example-audit.xlsx
 ```
 
-Collect, organize, and build the Cambodia report:
+## Recommended data workflow: search -> organize -> report
+
+Short version: **collect/search -> organize (CSV/workbook) -> review -> PDF**. The PDF is generated from SQLite, not directly from the CSV; run `organize_kh.py` after collection before the report.
+
+| Stage | Command | Output | What to check |
+|---|---|---|---|
+| 1. Search/collect | `python collect_kh.py --max-requests 6` | `collected/ads.sqlite3`, `collected/ads.csv`, `collected/raw/` | counts, exit code, partial/failure |
+| 2. Organize | `python organize_kh.py` | `collected/Cambodia_Ad_Overview.xlsx`, `collected/ads_organized.csv` | counts, date range, missing captions, data quality |
+| 3. Review | open the workbook or filter the CSV | — | easy-to-read view; do not hand-edit generated files |
+| 4. Report | `python make_doc.py` (optional DOCX), `python make_pdf.py` | `dist/Cambodia_Ad_Research_Document.docx` / `.pdf` | pages/links, all ads present, Khmer text |
+
+Commands:
 
 ```sh
 uv run --with-requirements requirements.txt python collect_kh.py --max-requests 6
@@ -109,6 +120,14 @@ uv run --with-requirements requirements.txt python organize_kh.py
 uv run --with-requirements requirements.txt python make_doc.py
 uv run --with-requirements requirements.txt python make_pdf.py
 ```
+
+Notes:
+
+- `collected/ads.csv` is the collector's cumulative export; `collected/ads_organized.csv` is the cleaner organized view for Excel/filtering. The PDF and DOCX read `collected/ads.sqlite3`, not either CSV.
+- The workbook is the first thing to open after organizing: Dashboard, Ads, Full captions, Advertisers, and Data quality sheets.
+- If collection is partial or exits nonzero, do not treat the data as complete. Fix/rerun collection, then re-run organize and the report.
+- If you rerun collection, re-run organize before generating the PDF; otherwise the report can be stale relative to the new data.
+- `collect_kh.py --max-requests 6` is a request budget, not a guarantee of complete coverage.
 
 Link watcher: double-click `Watch Ads.cmd` on Windows, or run `python links.py`. It reads only the top level of `inbox`; no key, login, or network calls.
 
