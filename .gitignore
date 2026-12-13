@@ -10,3 +10,4 @@ examples/*.*g
 /.watch.lock
 /collected/
 *.docx
+*.pdf

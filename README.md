@@ -25,6 +25,8 @@ uv run --with-requirements requirements.txt python make_doc.py
 
 The organizer rebuilds `collected/Cambodia_Ad_Overview.xlsx` and `collected/ads_organized.csv` from the database. The workbook has a dashboard, a review-ready Ads view with caption previews, full captions, advertiser groups and a data-quality sheet. The CSV has URL arrays and asset counts rather than large embedded JSON.
 
+`make_pdf.py` exports a landscape PDF, `Cambodia_Ad_Research_Document.pdf`, using Google Chrome’s headless print-to-PDF. It uses the same ad database and includes the cover, scope, at-a-glance metrics, format split, top advertisers, all ads grouped by advertiser with full captions and sources, data-quality notes and reproduction instructions. Chrome must be available at its standard Windows path.
+
 `make_doc.py` writes `Cambodia_Ad_Research_Document.docx`: a cover, scope and coverage limits, at-a-glance metrics, format split, top advertisers, all ads grouped by advertiser with full captions and sources, data-quality notes and reproduction instructions. If Excel holds `ads.csv`, close it before rerunning the organizer or replacing the CSV.
 
 ## Collect links only (no API or AI)
