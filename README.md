@@ -1,5 +1,15 @@
 # Ad research • Cambodia
 
+## Collect links only (no API or AI)
+
+Double-click **Watch Ads.cmd** on Windows with Python 3.10+. It opens the inbox and Meta Ad Library. Confirm Cambodia, Facebook and Active filters, search a business or keyword, and scroll to load results. Save the page into `inbox` as HTML (Ctrl+S), or copy the results including “Library ID” lines into a UTF-8 `.txt` file there. Keep the console open. No login information is needed by this script.
+
+Only the top level of `inbox` is watched. Within a few seconds `ad-links.csv` updates with one canonical URL per ID. Close Excel while collecting. Repeats are skipped even across restarts. Keep the CSV for history. Remove saved pages after processing if desired; these files may contain private page data. Stop with Ctrl+C. Terminal alternative: `python links.py` or `python links.py --once`.
+
+Zero matches? Use English interface text with Library ID labels or copy direct ad URLs. Scripts and image-only screenshots are not parsed. Only saved content is read; the script cannot confirm country, placement, current status or full coverage. It never visits Facebook by itself. Use only permitted data.
+
+## Creative audits
+
 Local CLI, no server. Open **Research.xlsx** for the generated review. These two examples use the supplied Word screenshots, abridged captions and spreadsheet brief, not live Facebook results. The dental caption is a summary. Verify Khmer, medical claims and final terms with the advertiser.
 
 ## Run from this folder (uv, Python 3.10+)

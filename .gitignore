@@ -5,3 +5,6 @@ __pycache__/
 *.json
 !examples/ads.json
 examples/*.*g
+/inbox/
+/ad-links.csv*
+/.watch.lock
