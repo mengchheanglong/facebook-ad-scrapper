@@ -33,13 +33,14 @@ uv run --with-requirements requirements.txt python organize_kh.py
 uv run --with-requirements requirements.txt python make_pdf.py
 ```
 
-Generated data goes to `collected/` and generated reports go to `dist/`. Both are gitignored. See `.env.example` for the variable names.
+Generated data goes to `collected/` and generated reports go to `dist/`. Both are gitignored. See `.env.example` for the variable names. For agent/contributor setup and where the SearchApi key is found, see [AGENTS.md](AGENTS.md). The repo does not auto-load `.env`; export the variables in your shell.
 
 ## Layout
 
 ```text
 facebook-ad-scrapper/
   README.md
+  AGENTS.md
   requirements.txt
   .env.example
   ads.py
