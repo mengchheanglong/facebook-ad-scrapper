@@ -8,3 +8,4 @@ examples/*.*g
 /inbox/
 /ad-links.csv*
 /.watch.lock
+/collected/
