@@ -7,7 +7,7 @@
     "caption": "A seat at the counter. A front-row view to the art of sushi. Join our Wednesday Exclusive Omakase Course and experience premium flavors prepared specially for you. Limited to 8 guests per session.BOOK NOW",
     "cta": "Call now",
     "brief": "Handover: Wednesday omakase, BKK1 Phnom Penh. $49.80 per person, regularly $69.80. 8 seats per seating, 5:30 PM and 7:30 PM. Goal: Send Message to request seats. Check proposed redesign against these terms.",
-    "images": ["image2.jpg", "image3.jpeg"]
+    "images": ["assets/image2.jpg", "assets/image3.jpeg"]
   },
   {
     "business": "AI Dental Clinic Phnom Penh",
@@ -15,6 +15,6 @@
     "caption": "[English summary from supplied critique, not a transcription] $299 implant, chew within 2 days, free consultation and CT scan.",
     "cta": "Send message",
     "brief": "Khmer-speaking audience. Research notes read 3 days in the artwork. Do not promise outcomes or assume price inclusions. Goal: request a breakdown before booking.",
-    "images": ["image1.png"]
+    "images": ["assets/image1.png"]
   }
 ]

@@ -1,13 +1,32 @@
+# Python
 __pycache__/
+*.py[cod]
 .venv/
-.env*
-*.xlsx
-*.json
-!examples/ads.json
-examples/*.*g
-/inbox/
-/ad-links.csv*
-/.watch.lock
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Runtime data and generated outputs
 /collected/
+/inbox/
+/ad-links.csv
+/account.json
+/.watch.lock
+/dist/
+
+# Generated documents
+*.xlsx
 *.docx
 *.pdf
+*.tmp
+*.part
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini

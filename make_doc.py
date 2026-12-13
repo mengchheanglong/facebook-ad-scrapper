@@ -8,7 +8,7 @@ from pathlib import Path
 
 from docx import Document
 from docx.enum.section import WD_ORIENT
-from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
+from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -172,7 +172,7 @@ def source_text(row):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", type=Path, default=Path("collected/ads.sqlite3"))
-    parser.add_argument("--output", type=Path, default=Path("Cambodia_Ad_Research_Document.docx"))
+    parser.add_argument("--output", type=Path, default=Path("dist/Cambodia_Ad_Research_Document.docx"))
     args = parser.parse_args()
 
     db = sqlite3.connect(args.database)

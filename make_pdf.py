@@ -7,7 +7,6 @@ import json
 import os
 import pathlib
 from pathlib import Path
-import shutil
 import sqlite3
 import subprocess
 import tempfile
@@ -287,7 +286,7 @@ def build(rows, groups, now, date_min, date_max, formats, media_by_format, top, 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", type=Path, default=Path("collected/ads.sqlite3"))
-    parser.add_argument("--output", type=Path, default=Path("Cambodia_Ad_Research_Document.pdf"))
+    parser.add_argument("--output", type=Path, default=Path("dist/Cambodia_Ad_Research_Document.pdf"))
     args = parser.parse_args()
 
     rows = load(args.database)
