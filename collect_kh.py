@@ -17,8 +17,9 @@ ENDPOINT = "https://www.searchapi.io/api/v1/search"
 DEFAULT_QUERIES = ["ភ្នំពេញ", "សៀមរាប", "អាហារ", "Cambodia property",
                    "Cambodia shopping", "Cambodia jobs"]
 FIELDS = ["ad_archive_id", "canonical_url", "page_id", "page_name", "caption",
-          "start_date", "status_as_last_seen", "placement", "images", "videos",
-          "creative_format", "first_seen_utc", "last_seen_utc", "provenance"]
+          "start_date", "status_as_last_seen", "placement", "image_urls", "video_urls",
+          "image_count", "video_count", "creative_format", "first_seen_utc",
+          "last_seen_utc", "provenance"]
 
 
 class NoRedirect(request.HTTPRedirectHandler):
@@ -59,6 +60,20 @@ def safe_cell(value):
     if stripped.startswith(("=", "+", "-", "@")) or text.startswith(("\t", "\r", "\n")):
         return "'" + text
     return text
+
+
+def url_values(items, keys):
+    result = []
+    for item in items or []:
+        if isinstance(item, str):
+            result.append(item)
+        elif isinstance(item, dict):
+            for key in keys:
+                value = item.get(key)
+                if value:
+                    result.append(str(value))
+                    break
+    return result
 
 
 def assets(snapshot, name):
@@ -119,6 +134,10 @@ def export_csv(db, path):
             row = json.loads(payload)
             row.update(first_seen_utc=first, last_seen_utc=last,
                        provenance=json.loads(provenance))
+            image_urls = url_values(row.get("images"), ("original_image_url", "resized_image_url", "image_url", "url"))
+            video_urls = url_values(row.get("videos"), ("video_hd_url", "video_sd_url", "video_url"))
+            row.update(image_urls=image_urls, video_urls=video_urls,
+                       image_count=len(image_urls), video_count=len(video_urls))
             writer.writerow({k: safe_cell(row.get(k, "")) for k in FIELDS})
     atomic_text(path, write, "utf-8-sig")
 

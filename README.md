@@ -14,6 +14,16 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "$
 
 Add `-MaxRequests 1` for a quick check. With `SEARCHAPI_API_KEY` set locally, you can instead run `python collect_kh.py --max-requests 6` from the project and use repeatable `--query` flags to replace the default searches.
 
+## Clean overview
+
+After collection, run:
+
+```sh
+uv run --with-requirements requirements.txt python organize_kh.py
+```
+
+It rebuilds `collected/Cambodia_Ad_Overview.xlsx` and `collected/ads_organized.csv` from the database. The workbook has a dashboard, a review-ready Ads view with caption previews, full captions, advertiser groups and a data-quality sheet. The CSV has URL arrays and asset counts rather than large embedded JSON. If Excel holds `ads.csv`, close it before rerunning the organizer or replacing the CSV.
+
 ## Collect links only (no API or AI)
 
 Double-click **Watch Ads.cmd** on Windows with Python 3.10+. It opens the inbox and Meta Ad Library. Confirm Cambodia, Facebook and Active filters, search a business or keyword, and scroll to load results. Save the page into `inbox` as HTML (Ctrl+S), or copy the results including “Library ID” lines into a UTF-8 `.txt` file there. Keep the console open. No login information is needed by this script.
