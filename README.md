@@ -33,13 +33,25 @@ uv run --with-requirements requirements.txt python organize_kh.py
 uv run --with-requirements requirements.txt python make_pdf.py
 ```
 
-Generated data goes to `collected/` and generated reports go to `dist/`. Both are gitignored. See `.env.example` for the variable names.
+Generated data goes to `collected/` and generated reports go to `dist/`. Both are gitignored. See `.env.example` for the variable names. For agent/contributor setup and where the SearchApi key is found, see [AGENTS.md](AGENTS.md). The repo does not auto-load `.env`; export the variables in your shell.
+
+## Data workflow
+
+Use this order after collecting; there is no automatic chain:
+
+1. **Search/collect:** `python collect_kh.py --max-requests 6` writes `collected/ads.sqlite3`, `collected/ads.csv`, and raw batches.
+2. **Organize:** `python organize_kh.py` rebuilds `collected/Cambodia_Ad_Overview.xlsx` and `collected/ads_organized.csv`.
+3. **Review:** open the workbook (Dashboard, Ads, Full captions, Advertisers, Data quality) or filter the CSV. Do not hand-edit generated files.
+4. **Report:** run `python make_pdf.py` for `dist/Cambodia_Ad_Research_Document.pdf`; `make_doc.py` writes the optional DOCX.
+
+The reports read the SQLite database, not the CSVs. If you collect more data, rerun organize before generating the PDF. If collection is partial or exits nonzero, do not treat the data as complete. `--max-requests 6` is a budget, not a coverage guarantee.
 
 ## Layout
 
 ```text
 facebook-ad-scrapper/
   README.md
+  AGENTS.md
   requirements.txt
   .env.example
   ads.py
