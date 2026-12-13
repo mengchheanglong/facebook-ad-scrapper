@@ -1,0 +1,26 @@
+# Ad research • Cambodia
+
+Local CLI, no server. Open **Research.xlsx** for the generated review. These two examples use the supplied Word screenshots, abridged captions and spreadsheet brief, not live Facebook results. The dental caption is a summary. Verify Khmer, medical claims and final terms with the advertiser.
+
+## Run from this folder (uv, Python 3.10+)
+
+```sh
+uv run --with-requirements requirements.txt python ads.py audit examples/ads.json --out checklist.xlsx
+uv run --with-requirements requirements.txt python ads.py audit examples/ads.json --ai --out Research.xlsx
+uv run --with-requirements requirements.txt python -m unittest -v
+```
+
+Without `--ai` you get a local checklist only. With `--ai`, the signed-in Codex CLI (npm install, tested with 0.163.0, model `gpt-6-astra`, override via `AD_MODEL`) sends business, headline, caption, CTA, brief and attached images to OpenAI, once per record. This consumes usage. Only process authorized, reviewed inputs. Close the workbook before overwriting it. Results are suggestions, not measured lift.
+
+## New research
+
+For Cambodian competitor ads, use permitted exports or screenshots from [Meta Ad Library](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KH). Copy the JSON format in examples. Use a nonempty list of objects with business and optional string fields caption, source, id, url, headline, cta, brief. `images` holds local filenames under the JSON directory: original first, optional revision second. No profiles, posts or comments are crawled. The three sample images stay local, excluded from Git; restore image1.png, image2.jpg, image3.jpeg from the supplied Word document's word/media folder if moving the code without them.
+
+For an account you manage, supply META_ACCESS_TOKEN (ads_read) and META_AD_ACCOUNT_ID in your environment, never in a file or chat. Then:
+
+```sh
+uv run --with-requirements requirements.txt python ads.py pull --business "Restaurant name" --query "omakase" --out account.json
+uv run --with-requirements requirements.txt python ads.py audit account.json --out account.xlsx
+```
+
+This is not global competitor search. `--business` labels the account, optional `--query` filters name, caption and headline locally across up to five pages of 50 account ads (all returned statuses). IDs are account ad IDs; URL is the destination when available. Dynamic creatives may lack fields. Remote image URLs may expire and are not downloaded; attach permitted local screenshots via `images` before using vision. Treat exports as private. No messaging, spending, posting, booking or campaign changes.

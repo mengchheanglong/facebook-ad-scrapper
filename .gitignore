@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.env*
+*.xlsx
+*.json
+!examples/ads.json
+examples/*.*g
