@@ -1,12 +1,18 @@
 # Ad research • Cambodia
 
-## Scheduled Cambodia collection
+## On-demand Cambodia collection
 
 `collect_kh.py` queries SearchApi, not Facebook directly. It sweeps six Khmer/English searches across categories and keeps active Facebook placements. SearchApi requires a keyword, advertiser or location query, so this is a rolling sample, not nationwide census coverage. Across runs, listings are deduplicated by Ad Library ID. Last-seen status is not a guarantee a historical row is still active. Creative URLs can expire; the collector does not copy images or videos. If a value exceeds Excel’s cell limit, the CSV points to the full value in SQLite rather than truncating it.
 
-Outputs under `collected/`: `ads.csv` (UTF-8 Excel import; set ID columns to Text to preserve long identifiers), `ads.sqlite3` and immutable `raw/` search batches. The Windows task `CambodiaAdCollector` runs daily while the user is signed in and uses up to six SearchApi requests per run. Logs and Windows-user-encrypted credentials are under `%LOCALAPPDATA%\CambodiaAdCollector`, outside Git. Close the CSV in Excel if it prevents replacement; SQLite and raw batches are retained. No AI is used.
+Outputs under `collected/`: `ads.csv` (UTF-8 Excel import; set ID columns to Text to preserve long identifiers), `ads.sqlite3` and immutable `raw/` search batches. The Windows task `CambodiaAdCollector` is disabled; the collector runs only on request. It uses up to six SearchApi requests per run. Logs and Windows-user-encrypted credentials are under `%LOCALAPPDATA%\CambodiaAdCollector`, outside Git. Close the CSV in Excel if it prevents replacement; SQLite and raw batches are retained. No AI is used.
 
-Manual run from the project with `SEARCHAPI_API_KEY` set locally: `python collect_kh.py --max-requests 6`. Use repeatable `--query` to replace the default searches. To run or disable the scheduled job, use Task Scheduler and select `CambodiaAdCollector`.
+Run on demand in PowerShell using the configured credential:
+
+```powershell
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "$env:LOCALAPPDATA\CambodiaAdCollector\Run.ps1"
+```
+
+Add `-MaxRequests 1` for a quick check. With `SEARCHAPI_API_KEY` set locally, you can instead run `python collect_kh.py --max-requests 6` from the project and use repeatable `--query` flags to replace the default searches.
 
 ## Collect links only (no API or AI)
 
